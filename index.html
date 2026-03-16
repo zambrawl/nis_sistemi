@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIS2 · neon cyber · 2026</title>
+  <!-- Font futuristico + icone -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0a0c0f;
+      --bg-card: #14181f;
+      --text-primary: #eef5ff;
+      --text-secondary: #a0b0c5;
+      --neon-green: #00ff9d;
+      --neon-pink: #ff2a6d;
+      --neon-purple: #b967ff;
+      --neon-cyan: #2af0ff;
+      --neon-yellow: #ffe600;
+      --border-glow: 0 0 10px rgba(0, 255, 157, 0.3);
+      --shadow-neon: 0 0 20px rgba(255, 42, 109, 0.5);
+      --radius-card: 24px;          /* increased roundness */
+      --radius-btn: 40px;            /* pill buttons */
+      --radius-element: 16px;        /* for smaller elements */
+      --transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Effetto scan lines animato su tutto il body */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0, 255, 157, 0.03) 0px, rgba(0, 255, 157, 0.03) 2px, transparent 2px, transparent 8px);
+      animation: scan 12s linear infinite;
+      z-index: 9998;
+    }
+
+    @keyframes scan {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 100%; }
+    }
+
+    /* Layer di glow dinamico */
+    .cyber-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, rgba(185, 103, 255, 0.1) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 9997;
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.7; }
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* navbar cyber (keep sharp border for contrast, but add radius to container?) */
+    .navbar {
+      background: rgba(10, 12, 15, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 2px solid var(--neon-green);
+      box-shadow: 0 0 20px rgba(0, 255, 157, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--neon-green);
+      text-shadow: 0 0 10px var(--neon-green);
+      letter-spacing: -0.02em;
+    }
+    .logo i {
+      color: var(--neon-pink);
+      margin-right: 8px;
+      text-shadow: 0 0 8px var(--neon-pink);
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--neon-cyan);
+      cursor: pointer;
+      text-shadow: 0 0 8px var(--neon-cyan);
+    }
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2.4rem;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: var(--transition);
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.95rem;
+    }
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--neon-yellow);
+      border-bottom-color: var(--neon-yellow);
+      text-shadow: 0 0 8px var(--neon-yellow);
+    }
+
+    /* HERO neon con parallax e scan lines dedicate */
+    .hero {
+      padding: 3rem 0 5rem;
+      border-bottom: 4px solid var(--neon-purple);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(185, 103, 255, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    /* Effetto scan lines nell'hero */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(0deg, rgba(42, 240, 255, 0.05) 0px, rgba(42, 240, 255, 0.05) 2px, transparent 2px, transparent 8px);
+      animation: scan 10s linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+    }
+    .hero-content h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+    }
+    .hero-gradient {
+      background: linear-gradient(145deg, var(--neon-cyan), var(--neon-pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: 4.2rem;
+      display: block;
+      text-shadow: 0 0 20px rgba(42, 240, 255, 0.5);
+    }
+    .hero-tagline {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--neon-green);
+      margin-bottom: 0.5rem;
+      border-left: 6px solid var(--neon-pink);
+      padding-left: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 5px var(--neon-green);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      max-width: 90%;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: var(--radius-btn);  /* pill shape */
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      border: 2px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-primary {
+      background: transparent;
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 15px var(--neon-cyan);
+    }
+    .btn-primary:hover {
+      background: var(--neon-cyan);
+      color: black;
+      box-shadow: 0 0 30px var(--neon-cyan);
+      transform: translateY(-3px);
+    }
+    .btn-outline {
+      border-color: var(--neon-pink);
+      color: var(--neon-pink);
+      box-shadow: 0 0 10px var(--neon-pink);
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: var(--neon-pink);
+      color: black;
+      box-shadow: 0 0 30px var(--neon-pink);
+      transform: translateY(-3px);
+    }
+
+    /* Contenitore immagine con parallax */
+    .hero-image {
+      transition: transform 0.1s ease-out; /* per un effetto fluido */
+      will-change: transform;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: var(--radius-card); /* rounded hero image */
+      box-shadow: 0 0 30px var(--neon-purple), 0 0 60px rgba(185, 103, 255, 0.3);
+      border: 3px solid var(--neon-purple);
+      transition: transform 0.3s ease;
+      filter: grayscale(20%) contrast(1.2);
+      display: block;
+    }
+    .hero-image img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 40px var(--neon-purple), 0 0 80px rgba(185, 103, 255, 0.5);
+    }
+
+    /* CAROSELLO CYBER (rounded) */
+    .carousel-section {
+      padding: 2rem 0 4rem;
+      background: var(--bg-card);
+      border-top: 2px solid var(--neon-green);
+      border-bottom: 2px solid var(--neon-green);
+      position: relative;
+      z-index: 10;
+    }
+    .carousel-container {
+      position: relative;
+      max-width: 1200px;
+      margin: 2rem auto;
+      border-radius: var(--radius-card);  /* rounded carousel */
+      overflow: hidden;
+      box-shadow: 0 0 30px var(--neon-cyan);
+      border: 3px solid var(--neon-cyan);
+    }
+    .carousel-slide {
+      display: flex;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .carousel-slide img {
+      width: 100%;
+      flex-shrink: 0;
+      object-fit: cover;
+      height: 500px;
+      display: block;
+      filter: brightness(0.8) contrast(1.2);
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(5px);
+      border: 2px solid var(--neon-pink);
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-element); /* rounded buttons */
+      font-size: 2rem;
+      color: var(--neon-pink);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px var(--neon-pink);
+      z-index: 20;
+    }
+    .carousel-btn:hover {
+      background: var(--neon-pink);
+      color: black;
+      border-color: var(--neon-pink);
+      width: 62px;
+      height: 62px;
+      box-shadow: 0 0 30px var(--neon-pink);
+    }
+    .prev { left: 25px; }
+    .next { right: 25px; }
+    .carousel-dots {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 14px;
+      z-index: 20;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;  /* slightly rounded, but keep rotated look? we soften */
+      background: rgba(255,255,255,0.3);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      transform: rotate(45deg); /* signature shape, but with radius */
+    }
+    .dot.active {
+      background: var(--neon-yellow);
+      border-color: white;
+      transform: scale(1.3) rotate(45deg);
+      box-shadow: 0 0 15px var(--neon-yellow);
+    }
+
+    .section {
+      padding: 5rem 0;
+      border-bottom: 1px dashed rgba(255,42,109,0.3);
+      position: relative;
+      z-index: 10;
+    }
+    .section-header {
+      margin-bottom: 3rem;
+    }
+    .section-header h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      border-bottom: 3px solid var(--neon-cyan);
+      display: inline-block;
+      padding-bottom: 0.3rem;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px var(--neon-cyan);
+    }
+    .section-header .subhead {
+      font-size: 1.3rem;
+      color: var(--neon-green);
+      max-width: 720px;
+      text-shadow: 0 0 5px var(--neon-green);
+    }
+
+    /* griglie */
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: 2rem;
+    }
+    .grid-2 { grid-template-columns: repeat(2,1fr); }
+    .grid-3 { grid-template-columns: repeat(3,1fr); }
+
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--neon-purple);
+      border-radius: var(--radius-card);  /* rounded cards */
+      padding: 2rem;
+      box-shadow: 0 0 20px rgba(185, 103, 255, 0.3);
+      transition: var(--transition);
+      backdrop-filter: blur(2px);
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 30px var(--neon-purple), 0 0 60px rgba(185, 103, 255, 0.5);
+      border-color: var(--neon-pink);
+    }
+    .card h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 5px var(--neon-cyan);
+    }
+    .card i {
+      color: var(--neon-pink);
+      margin-right: 0.5rem;
+    }
+
+    .timeline-modern {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    .timeline-item-modern {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);  /* rounded timeline items */
+      padding: 2rem;
+      border: 2px solid var(--neon-yellow);
+      flex: 1;
+      box-shadow: 0 0 15px var(--neon-yellow);
+      transition: var(--transition);
+    }
+    .timeline-item-modern:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 30px var(--neon-yellow);
+    }
+    .timeline-year {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--neon-yellow);
+      text-shadow: 0 0 10px var(--neon-yellow);
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      margin: 2rem 0;
+      border: 2px solid var(--neon-cyan);
+      box-shadow: 0 0 20px var(--neon-cyan);
+      border-radius: var(--radius-card);  /* rounded table container */
+    }
+    .table-compare {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      min-width: 700px;
+    }
+    .table-compare th, .table-compare td {
+      padding: 1.3rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(0,255,157,0.3);
+      border-right: 1px dashed rgba(255,42,109,0.2);
+    }
+    .table-compare th {
+      background: var(--neon-purple);
+      color: black;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: none;
+    }
+    .table-compare tr:hover td {
+      background: rgba(185,103,255,0.1);
+    }
+
+    .sector-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .sector-tag {
+      background: transparent;
+      padding: 0.5rem 1.2rem;
+      border-radius: var(--radius-element);  /* rounded tags */
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--neon-cyan);
+      border: 2px solid var(--neon-cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+      box-shadow: 0 0 8px var(--neon-cyan);
+      text-decoration: none; /* Rimuove la sottolineatura dai link */
+    }
+    .sector-tag:hover {
+      background: var(--neon-cyan);
+      color: black;
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 20px var(--neon-cyan);
+      text-decoration: none; /* Assicura che non compaia in hover */
+    }
+    .sector-tag i {
+      color: inherit;
+    }
+
+    .obblighi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .obbligo-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);  /* rounded */
+      padding: 2rem;
+      border: 2px solid var(--neon-pink);
+      transition: var(--transition);
+      box-shadow: 0 0 15px var(--neon-pink);
+    }
+    .obbligo-card:hover {
+      background: rgba(255,42,109,0.1);
+      transform: translateY(-6px);
+      box-shadow: 0 0 30px var(--neon-pink);
+    }
+    .obbligo-icon {
+      font-size: 2.2rem;
+      color: var(--neon-green);
+      margin-bottom: 1rem;
+      text-shadow: 0 0 10px var(--neon-green);
+    }
+    .obbligo-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--neon-yellow);
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 5px var(--neon-yellow);
+    }
+
+    .sanzioni-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .sanzioni-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);  /* rounded */
+      padding: 2.5rem;
+      border: 2px solid var(--neon-green);
+      transition: var(--transition);
+      box-shadow: 0 0 20px var(--neon-green);
+    }
+    .sanzioni-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 40px var(--neon-green);
+    }
+    .sanzioni-amount {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--neon-pink);
+      margin: 1rem 0;
+      text-shadow: 0 0 10px var(--neon-pink);
+    }
+
+    /* new section rounding */
+    .cronoprogramma-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 2rem;
+      border: 2px solid var(--neon-cyan);
+      box-shadow: 0 0 20px var(--neon-cyan);
+    }
+
+    footer {
+      background: var(--bg);
+      color: var(--text-secondary);
+      padding: 5rem 0 2rem;
+      border-top: 4px solid var(--neon-cyan);
+      box-shadow: 0 -10px 30px rgba(42, 240, 255, 0.2);
+      margin-top: 3rem;
+      border-top-left-radius: var(--radius-card);    /* rounded footer top */
+      border-top-right-radius: var(--radius-card);
+      position: relative;
+      z-index: 10;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .footer-col h4 {
+      color: var(--neon-green);
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: 0 0 5px var(--neon-green);
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col li {
+      margin-bottom: 0.8rem;
+    }
+    .footer-col a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+      border-bottom: 1px solid transparent;
+    }
+    .footer-col a:hover {
+      color: var(--neon-cyan);
+      border-bottom-color: var(--neon-cyan);
+      transform: translateX(5px);
+      text-shadow: 0 0 8px var(--neon-cyan);
+    }
+    .badge-italy {
+      background: rgba(255,42,109,0.2);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-element);  /* rounded badge */
+      display: inline-block;
+      color: var(--neon-pink);
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      border: 2px solid var(--neon-pink);
+      box-shadow: 0 0 10px var(--neon-pink);
+    }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .footer-grid, .hero-grid, .sanzioni-panel, .obblighi-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-modern { flex-direction: column; }
+      .nav-toggle { display: block; }
+      .nav-menu {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: rgba(10,12,15,0.95);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+        gap: 1.5rem;
+        box-shadow: 0 0 30px var(--neon-pink);
+        border-bottom: 2px solid var(--neon-cyan);
+        transform: translateY(-150%);
+        opacity: 0;
+        transition: 0.3s;
+        pointer-events: none;
+        border-radius: 0 0 var(--radius-card) var(--radius-card); /* rounded bottom */
+      }
+      .nav-menu.active {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .hero-image img {
+        max-height: 300px;
+        object-fit: cover;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Layer di glow dinamico globale -->
+  <div class="cyber-glow"></div>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo"><i class="fas fa-shield-halved"></i>NIS2<span style="color:var(--neon-pink);">_</span></a>
+      <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#intro">NIS·NIS2</a></li>
+        <li><a href="#evoluzione">Evoluzione</a></li>
+        <li><a href="#recepimento">Recepimento IT</a></li>
+        <li><a href="#soggetti">Soggetti</a></li>
+        <li><a href="#obblighi">Obblighi</a></li>
+        <li><a href="#sanzioni">Sanzioni</a></li>
+        <li><a href="#cronoprogramma">Cronoprogramma</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-tagline">DIRETTIVE EUROPEE · CYBERSICUREZZA 2026</div>
+        <h1><span class="hero-gradient">NIS2</span> La cyber resilience</h1>
+        <p>Dalla direttiva 2016/1148 alla revisione 2026: il pacchetto cybersecurity della Commissione UE (20 gennaio 2026) e il recepimento italiano. Dati aggiornati, scadenze operative e impatti per imprese e PA.</p>
+        <a href="#intro" class="btn btn-primary"><i class="fas fa-arrow-down"></i> Esplora</a>
+        <a href="https://www.acn.gov.it" target="_blank" class="btn btn-outline"><i class="fas fa-external-link-alt"></i> ACN</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=2070&auto=format&fit=crop" alt="cybersecurity">
+      </div>
+    </div>
+  </header>
+
+  <section class="carousel-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Panorama cyber 2026</h2>
+        <div class="subhead">Infrastrutture critiche, sanità, energia, spazio e nuovi settori NIS2</div>
+      </div>
+    </div>
+    <div class="carousel-container" id="carousel">
+      <div class="carousel-slide" id="carouselSlide">
+        <img src="immagine1.jpg" alt="Infrastrutture digitali">
+        <img src="immagine2.webp" alt="Raffineria">
+        <img src="immagine3.png" alt="Rete elettrica">
+        <img src="immagine4.jpg" alt="Ospedale">
+        <img src="immagine5.webp" alt="Data center">
+        <img src="immagine6.jpg" alt="Sicurezza informatica">
+      </div>
+      <button class="carousel-btn prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+      <button class="carousel-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </section>
+
+  <main>
+    <section id="intro" class="section">
+      <div class="container">
+        <div class="section-header"><h2>Che cosa sono NIS e NIS2?</h2></div>
+        
+        <!-- NUOVO PARAGRAFO INTRODUTTIVO -->
+        <p style="margin-bottom: 2.5rem; font-size: 1.2rem; background: rgba(0,255,157,0.05); padding: 1.5rem; border-radius: var(--radius-card); border-left: 6px solid var(--neon-green); box-shadow: 0 0 15px rgba(0,255,157,0.2);">
+          <strong>NIS</strong> (Network and Information Security) è la prima direttiva europea sulla cybersecurity, adottata nel 2016 per garantire un livello comune di sicurezza delle reti e dei sistemi informativi in tutti gli Stati membri. La direttiva <strong>NIS2</strong> (2022/2555) ne rappresenta l'evoluzione: amplia i settori coinvolti (da 7 a 18), introduce sanzioni armonizzate (fino al 2% del fatturato) e obblighi più stringenti come la notifica degli incidenti entro 24 ore. Nel gennaio 2026 la Commissione UE ha proposto un pacchetto di rafforzamento che include la certificazione della postura di cybersecurity, la gestione dei rischi nella supply chain ICT e il potenziamento di ENISA. In Italia la NIS2 è stata recepita con il D.Lgs 138/2024.
+        </p>
+    
+        <div class="grid-2">
+          <div class="card">
+            <h3><i class="fas fa-history"></i> NIS (2016/1148)</h3>
+            <p><strong>Primo quadro UE orizzontale</strong> (6 luglio 2016). Copre 7 settori: energia, trasporti, banche, sanità, acqua, infrastrutture digitali, mercati finanziari. In Italia recepita con D.Lgs 65/2018.</p>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-forward"></i> NIS2 (2022/2555) + revisione 2026</h3>
+            <p><strong>Adottata il 14 dicembre 2022</strong>, amplia a 18 settori, sanzioni armonizzate (2% e 1,4%), notifica 24h/72h. Il <strong>20 gennaio 2026</strong> la Commissione UE ha proposto un nuovo pacchetto cybersecurity che rafforza la supply chain ICT, introduce la certificazione della postura cyber e potenzia ENISA.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="evoluzione" class="section">
+      <div class="container">
+        <div class="section-header"><h2>Dalla NIS alla NIS2 · 2026</h2><div class="subhead">Le novità del pacchetto cybersecurity (gennaio 2026)</div></div>
+        <div class="timeline-modern">
+          <div class="timeline-item-modern"><div class="timeline-year">2016</div><h3>NIS</h3><p>7 settori · sanzioni variabili · notifica nazionale</p></div>
+          <div class="timeline-item-modern"><div class="timeline-year">2022</div><h3>NIS2</h3><p>18 settori · 2% / 1,4% · notifica 24h/72h · supply chain</p></div>
+          <div class="timeline-item-modern"><div class="timeline-year">2026</div><h3>Revisione UE</h3><p>Certificazione postura cyber · high-risk suppliers · framework supply chain ICT · ENISA potenziata · crittografia post‑quantistica </p></div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table-compare">
+            <tr><th>Ambito</th><th>NIS (2016/1148)</th><th>NIS2 (2022/2555)</th><th>Revisione 2026 (proposta)</th></tr>
+            <tr><td><strong>Settori</strong></td><td>7</td><td>18</td><td>Aggiunti: fornitori European Digital Identity Wallets, infrastrutture sottomarine, small mid‑cap </td></tr>
+            <tr><td><strong>Sanzioni max</strong></td><td>Variabili</td><td>Essenziali: 10 M€/2% · Importanti: 7 M€/1,4%</td><td>Confermate</td></tr>
+            <tr><td><strong>Notifica incidenti</strong></td><td>72h (Italia)</td><td>Early 24h · completa 72h · finale 1 mese</td><td>Single Entry Point (Digital Omnibus) </td></tr>
+            <tr><td><strong>Supply chain ICT</strong></td><td>Non menzionata</td><td>Obbligo valutazione fornitori</td><td>Framework orizzontale UE · identificazione key ICT assets · designazione high‑risk suppliers </td></tr>
+            <tr><td><strong>Certificazione</strong></td><td>No</td><td>No</td><td>Certificazione della "postura di cybersecurity" per dimostrare conformità NIS2 </td></tr>
+            <tr><td><strong>Ruolo ENISA</strong></td><td>Limitato</td><td>Supporto</td><td>Rafforzato: early warning, threat repository, competenze, ransomware </td></tr>
+          </table>
+        </div>
+        <p style="margin-top:1.5rem; font-style:italic; color:var(--neon-green);">Fonte: Commissione europea, pacchetto cybersecurity 20 gennaio 2026 </p>
+      </div>
+    </section>
+
+    <section id="recepimento" class="section">
+      <div class="container">
+        <div class="section-header"><h2>Recepimento italiano · D.Lgs 138/2024</h2><div class="subhead">Obblighi e scadenze 2026</div></div>
+        <div class="grid-2">
+          <div class="card"><h3><i class="fas fa-gavel"></i> Decreto recepimento</h3><p>D.Lgs 4 settembre 2024, n. 138 (in vigore dal 16/10/2024). Individua 18 settori tra alta criticità e critici. L'<strong>ACN</strong> è autorità nazionale competente.</p></div>
+          <div class="card"><h3><i class="fas fa-clipboard-list"></i> Registrazione e adeguamento</h3><p>Registrazione sul portale ACN: finestra <strong>1° gennaio - 28 febbraio 2026</strong> (anche per rinnovi). Obbligo di notifica incidenti operativo dal <strong>1° gennaio 2026</strong>. Misure tecniche minime (37 per importanti, 43 per essenziali) da implementare entro <strong>ottobre 2026</strong> .</p></div>
+        </div>
+        <div style="margin-top:2rem; background:var(--bg-card); border:2px solid var(--neon-pink); padding:2rem; box-shadow:0 0 20px var(--neon-pink); border-radius:var(--radius-card);">
+          <h3 style="color:var(--neon-cyan); margin-bottom:1rem; text-shadow:0 0 8px var(--neon-cyan);">📢 Novità 2026 per il settore sanitario</h3>
+          <p>Poliambulatori e studi associati (soggetti importanti) devono adeguarsi entro ottobre 2026: analisi rischio, continuità operativa, MFA, backup, formazione. Responsabilità diretta del management .</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="soggetti" class="section">
+      <div class="container">
+        <div class="section-header"><h2>Soggetti obbligati</h2><div class="subhead">Entità essenziali e importanti (allegati I e II D.Lgs 138/2024)</div></div>
+        <p style="color:var(--text-secondary);"><strong>Criterio dimensionale:</strong> medie e grandi imprese (>50 dip. e fatturato >10 M€). Obbligati a prescindere: fornitori di reti pubbliche, servizi fiduciari, PA, dispositivi medici critici.</p>
+        <div class="grid-2" style="margin-top:2rem;">
+          <div class="card"><h3><i class="fas fa-crown"></i> Entità essenziali</h3><p>Grandi imprese (≥250 dip., fatturato >50 M€) in settori ad alta criticità:</p>
+            <div class="sector-list">
+              <a href="https://eviso.it/nis2-scadenze-per-i-reseller/" target="_blank" class="sector-tag"><i class="fas fa-bolt"></i> Energia</a>
+              <a href="https://traficom.fi/sv/transport/vagtrafik/ovriga-aktorer-inom-vagtrafiken/cybersakerhet-i-vaginfrastruktur-och-smart" target="_blank" class="sector-tag"><i class="fas fa-train"></i> Trasporti</a>
+              <a href="https://bancaforte.it/video/iezzi-tinexta-cyber-nis2-richiede-un-cambio-di-paradigma-per-la-sicurezza-cyber-RB102674d" target="_blank" class="sector-tag"><i class="fas fa-university"></i> Banche</a>
+              <a href="https://www.stampamedia.net/direttiva-nis-2-cosa-prevede-e-come-viene-attuata-in-italia/" target="_blank" class="sector-tag"><i class="fas fa-hospital"></i> Sanità</a>
+              <a href="https://www.ags.vr.it/news/cyber-security-e-formazione-la-sicurezza-informatica-al-centro-di-un-progetto-condiviso-di-ags-e-viveracqua" target="_blank" class="sector-tag"><i class="fas fa-water"></i> Acqua</a>
+              <a href="https://www.aruba.it/magazine/security/priorita-aziende-enterprise-cloud-security-compliance.aspx" target="_blank" class="sector-tag"><i class="fas fa-cloud"></i> Infrastrutture digitali</a>
+              <a href="http://channelcity.it/speciali/2025/arrow-university/dettaglio/28190/libraesva-avanti-tutta-con-lemail-security.html" target="_blank" class="sector-tag"><i class="fas fa-laptop"></i> ICT</a>
+              <a href="https://www.smart-ucif.it/2025/03/06/nis2/" target="_blank" class="sector-tag"><i class="fas fa-satellite"></i> Spazio</a>
+            </div>
+          </div>
+          <div class="card"><h3><i class="fas fa-building"></i> Entità importanti</h3><p>Medie imprese (50-249 dip., fatturato 10-50 M€) in settori critici:</p>
+            <div class="sector-list">
+              <a href="https://www.smart-ucif.it/2025/03/06/nis2/" target="_blank" class="sector-tag"><i class="fas fa-mail-bulk"></i> Postale</a>
+              <a href="https://ascom.bo.it/2025/02/12/la-direttiva-nis-ii-un-nuovo-standard-per-la-cybersecurity-aziendale/" target="_blank" class="sector-tag"><i class="fas fa-trash"></i> Rifiuti</a>
+              <a href="https://www.poelmannvandenbroek.nl/en/recent-publications/geldt-de-nis2-richtlijn-voor-mijn-bedrijf" target="_blank" class="sector-tag"><i class="fas fa-flask"></i> Chimico</a>
+              <a href="https://ascom.bo.it/2025/02/12/la-direttiva-nis-ii-un-nuovo-standard-per-la-cybersecurity-aziendale/" target="_blank" class="sector-tag"><i class="fas fa-apple-alt"></i> Alimentare</a>
+              <a href="https://www.stampamedia.net/direttiva-nis-2-cosa-prevede-e-come-viene-attuata-in-italia/" target="_blank" class="sector-tag"><i class="fas fa-syringe"></i> Dispositivi medici</a>
+              <a href="https://www.smart-ucif.it/2025/03/06/nis2/" target="_blank" class="sector-tag"><i class="fas fa-microchip"></i> Elettronica</a>
+              <a href="https://www.poelmannvandenbroek.nl/en/recent-publications/geldt-de-nis2-richtlijn-voor-mijn-bedrijf" target="_blank" class="sector-tag"><i class="fas fa-microscope"></i> Ricerca</a>
+              <a href="https://ascom.bo.it/2025/02/12/la-direttiva-nis-ii-un-nuovo-standard-per-la-cybersecurity-aziendale/" target="_blank" class="sector-tag"><i class="fas fa-shopping-cart"></i> E-commerce</a>
+              <a href="https://www.smart-ucif.it/2025/03/06/nis2/" target="_blank" class="sector-tag"><i class="fas fa-users"></i> Social</a>
+            </div>
+          </div>
+        </div>
+        <p class="badge-italy" style="display:inline-block; margin-top:2rem;">La proposta UE 2026 aggiunge: fornitori di European Digital Identity Wallets, infrastrutture sottomarine, small mid‑cap (250-750 dip.) come importanti </p>
+      </div>
+    </section>
+
+    <section id="obblighi" class="section">
+      <div class="container">
+        <div class="section-header"><h2>Obblighi di sicurezza (art. 24 D.Lgs 138/2024)</h2><div class="subhead">Misure tecniche minime ACN · 37 per importanti, 43 per essenziali</div></div>
+        <div class="obblighi-grid">
+          <div class="obbligo-card"><div class="obbligo-icon"><i class="fas fa-chart-pie"></i></div><div class="obbligo-title">Analisi rischi</div><div>Politiche, inventario, valutazione periodica</div></div>
+          <div class="obbligo-card"><div class="obbligo-icon"><i class="fas fa-bell"></i></div><div class="obbligo-title">Gestione incidenti</div><div>Notifica 24h/72h · early warning</div></div>
+          <div class="obbligo-card"><div class="obbligo-icon"><i class="fas fa-boxes"></i></div><div class="obbligo-title">Sicurezza supply chain</div><div>Valutazione fornitori ICT (rafforzata dalla revisione 2026 )</div></div>
+          <div class="obbligo-card"><div class="obbligo-icon"><i class="fas fa-lock"></i></div><div class="obbligo-title">Crittografia e MFA</div><div>Verso la crittografia post‑quantistica </div></div>
+          <div class="obbligo-card"><div class="obbligo-icon"><i class="fas fa-users"></i></div><div class="obbligo-title">Formazione</div><div>Security awareness per dipendenti e dirigenti</div></div>
+          <div class="obbligo-card"><div class="obbligo-icon"><i class="fas fa-sync-alt"></i></div><div class="obbligo-title">Continuità operativa</div><div>Backup, disaster recovery, piani di crisi</div></div>
+          <div class="obbligo-card"><div class="obbligo-icon"><i class="fas fa-code-branch"></i></div><div class="obbligo-title">Sviluppo sicuro</div><div>Acquisizione e manutenzione sicure</div></div>
+          <div class="obbligo-card"><div class="obbligo-icon"><i class="fas fa-chart-line"></i></div><div class="obbligo-title">Valutazione efficacia</div><div>Test e audit delle misure</div></div>
+          <div class="obbligo-card"><div class="obbligo-icon"><i class="fas fa-id-card"></i></div><div class="obbligo-title">Sicurezza HR</div><div>Controllo accessi e asset</div></div>
+        </div>
+        <!-- approfondimento PMI -->
+        <div class="card" style="margin-top:2rem;">
+          <h3><i class="fas fa-chart-simple"></i> Impatto per le piccole imprese (fornitori e subappaltatori)</h3>
+          <p>Anche se non direttamente soggette, le piccole imprese che operano nella filiera di entità essenziali/importanti devono adeguarsi agli standard richiesti dai contratti (sicurezza supply chain). ACN pubblicherà linee guida semplificate entro giugno 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sanzioni" class="section">
+      <div class="container">
+        <div class="section-header"><h2>Sanzioni e vigilanza</h2><div class="subhead">Regime uniforme · ACN autorità di controllo</div></div>
+        <div class="sanzioni-panel">
+          <div class="sanzioni-card"><h3>Entità essenziali</h3><div class="sanzioni-amount">10 M€ o 2% fatturato</div><p>Violazioni gravi o ripetute degli obblighi di sicurezza e notifica. Pubblicazione della violazione.</p></div>
+          <div class="sanzioni-card"><h3>Entità importanti</h3><div class="sanzioni-amount">7 M€ o 1,4% fatturato</div><p>Inosservanza delle misure di gestione del rischio. Recidiva, mancata cooperazione.</p></div>
+        </div>
+        <p style="margin-top:2rem; color:var(--neon-green);">Dal <strong>20 gennaio 2026</strong> la Commissione propone di rafforzare i poteri di vigilanza sui fornitori ad alto rischio .</p>
+      </div>
+    </section>
+
+    <!-- NUOVA SEZIONE: CRONOPROGRAMMA DI ADEGUAMENTO -->
+    <section id="cronoprogramma" class="section">
+      <div class="container">
+        <div class="section-header"><h2>Cronoprogramma 2026</h2><div class="subhead">Scadenze per la conformità</div></div>
+        <div class="cronoprogramma-card">
+          <ul style="list-style-type: none; color: var(--text-secondary);">
+            <li style="margin-bottom:1rem;"><i class="fas fa-calendar-check" style="color:var(--neon-cyan);"></i> <strong>1° gennaio 2026</strong> – Obbligo di notifica incidenti operativo (early warning 24h).</li>
+            <li style="margin-bottom:1rem;"><i class="fas fa-calendar-check" style="color:var(--neon-cyan);"></i> <strong>1° gennaio - 28 febbraio 2026</strong> – Finestra di registrazione sul portale ACN (inclusi rinnovi).</li>
+            <li style="margin-bottom:1rem;"><i class="fas fa-calendar-check" style="color:var(--neon-cyan);"></i> <strong>Entro giugno 2026</strong> – Pubblicazione linee guida ACN per PMI e misure tecniche dettagliate.</li>
+            <li style="margin-bottom:1rem;"><i class="fas fa-calendar-check" style="color:var(--neon-cyan);"></i> <strong>Ottobre 2026</strong> – Termine per implementazione misure tecniche minime (37/43).</li>
+            <li style="margin-bottom:1rem;"><i class="fas fa-calendar-check" style="color:var(--neon-cyan);"></i> <strong>Dal 2027</strong> – Avvio verifiche ispettive e audit da parte di ACN.</li>
+          </ul>
+        </div>
+        <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+          <span class="sector-tag"><i class="fas fa-clock"></i> Scadenze vincolanti</span>
+          <span class="sector-tag"><i class="fas fa-shield"></i> Piano di adeguamento</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col"><h4><i class="fas fa-book"></i> Normativa</h4><ul>
+          <li><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A32022L2555" target="_blank"><i class="fas fa-external-link-alt"></i> Direttiva NIS2 (EUR-Lex)</a></li>
+          <li><a href="https://www.gazzettaufficiale.it/eli/id/2024/10/01/24G00169/sg" target="_blank"><i class="fas fa-file-pdf"></i> D.Lgs 138/2024 (G.U.)</a></li>
+          <li><a href="https://www.acn.gov.it/portale/cybersecurity-nazionale" target="_blank"><i class="fas fa-shield-alt"></i> ACN - NIS</a></li>
+        </ul></div>
+        <div class="footer-col"><h4><i class="fas fa-landmark"></i> Autorità</h4><ul>
+          <li><a href="https://www.csirt.it" target="_blank"><i class="fas fa-bolt"></i> CSIRT Italia</a></li>
+          <li><a href="https://www.mimit.gov.it" target="_blank"><i class="fas fa-building"></i> MIMIT</a></li>
+          <li><a href="https://digital-strategy.ec.europa.eu/it" target="_blank"><i class="fas fa-globe"></i> Strategia digitale UE</a></li>
+        </ul></div>
+        <div class="footer-col"><h4><i class="fas fa-globe"></i> Documenti UE</h4><ul>
+          <li><a href="https://digital-strategy.ec.europa.eu/it/policies/nis2-directive" target="_blank"><i class="fas fa-euro"></i> NIS2 - EU Digital Strategy</a></li>
+          <li><a href="https://www.enisa.europa.eu" target="_blank"><i class="fas fa-globe"></i> ENISA</a></li>
+          <li><a href="https://www.cybersecurity360.it" target="_blank"><i class="fas fa-newspaper"></i> Cybersecurity360</a></li>
+        </ul></div>
+        <div class="footer-col"><h4><i class="fas fa-flag"></i> Contesto italiano</h4><ul>
+          <li><a href="#recepimento"><i class="fas fa-arrow-right"></i> Recepimento D.Lgs 138/2024</a></li>
+          <li><a href="#soggetti"><i class="fas fa-arrow-right"></i> Elenco settori</a></li>
+          <li><a href="https://www.acn.gov.it/portale/registrazione-soggetti-nis" target="_blank"><i class="fas fa-external-link-alt"></i> Portale registrazione ACN</a></li>
+        </ul><div class="badge-italy"><i class="fas fa-check-circle"></i> Italia: recepito con D.Lgs 138/2024</div></div>
+      </div>
+      <div class="footer-copyright" style="text-align:center; padding-top:2rem; border-top:1px solid rgba(255,42,109,0.3);">© 2026 NIS2 Observatory · dati aggiornati a marzo 2026 · fonti: Commissione UE, ACN, ENISA · design cyber rounded</div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      // mobile menu
+      const toggle = document.getElementById('navToggle');
+      const menu = document.getElementById('navMenu');
+      if(toggle && menu){
+        toggle.addEventListener('click',()=>{
+          menu.classList.toggle('active');
+          const icon = toggle.querySelector('i');
+          icon.classList.toggle('fa-bars');
+          icon.classList.toggle('fa-times');
+        });
+        menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+          menu.classList.remove('active');
+          const icon = toggle.querySelector('i');
+          icon.classList.add('fa-bars');
+          icon.classList.remove('fa-times');
+        }));
+      }
+
+      // carosello
+      const slide = document.getElementById('carouselSlide');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const dotsContainer = document.getElementById('carouselDots');
+      if (slide && prevBtn && nextBtn && dotsContainer) {
+        const images = slide.children;
+        const total = images.length;
+        let index = 0;
+
+        for (let i = 0; i < total; i++) {
+          const dot = document.createElement('span');
+          dot.classList.add('dot');
+          dot.dataset.index = i;
+          dot.addEventListener('click', () => goToSlide(i));
+          dotsContainer.appendChild(dot);
+        }
+        const dots = dotsContainer.children;
+
+        function updateDots() {
+          Array.from(dots).forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+          });
+        }
+
+        function goToSlide(n) {
+          index = (n + total) % total;
+          slide.style.transform = `translateX(-${index * 100}%)`;
+          updateDots();
+        }
+
+        prevBtn.addEventListener('click', () => goToSlide(index - 1));
+        nextBtn.addEventListener('click', () => goToSlide(index + 1));
+        
+        setInterval(() => {
+          goToSlide(index + 1);
+        }, 5000);
+
+        updateDots();
+      }
+
+      // active link on scroll
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-menu a');
+      function setActiveLink(){
+        let scrollY = window.scrollY + 100;
+        sections.forEach(sec=>{
+          const top = sec.offsetTop;
+          const bottom = top + sec.offsetHeight;
+          const id = sec.getAttribute('id');
+          if(scrollY >= top && scrollY < bottom){
+            navLinks.forEach(link=>{
+              link.classList.remove('active');
+              if(link.getAttribute('href') === '#'+id) link.classList.add('active');
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', setActiveLink);
+      setActiveLink();
+
+      // Effetto parallax sull'immagine dell'hero
+      const heroImage = document.querySelector('.hero-image');
+      if (heroImage) {
+        window.addEventListener('scroll', function() {
+          const scrollY = window.scrollY;
+          // Limitiamo l'effetto per non esagerare
+          heroImage.style.transform = `translateY(${scrollY * 0.05}px)`;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
